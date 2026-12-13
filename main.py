@@ -12,7 +12,7 @@ W = H = 1024
 INK = (43, 32, 28)
 WALL = (250, 238, 214)
 WOOD = (196, 138, 88)
-SOIL = (92, 60, 38)
+SOIL = (65, 39, 25)
 ORANGE = (239, 151, 52)
 STRIPE = (180, 83, 30)
 CREAM = (255, 231, 177)
@@ -183,14 +183,14 @@ def draw():
     outlined_polygon([(151, 841), (185, 867), (133, 877)], (198, 96, 58), 6)
     line(149, 849, 171, 865, 4, (237, 144, 90))
 
-    # Six unmistakable alternating steps from soil to the guilty front paw.
+    # Oversized, dark alternating steps stay distinct at thumbnail size.
     for x, y, scale, color, angle in (
-        (340, 842, 1.02, SOIL, .85),
-        (392, 894, 1.00, SOIL, .92),
-        (447, 843, .96, SOIL, 1.00),
-        (494, 899, .93, (98, 65, 41), 1.08),
-        (544, 853, .88, (104, 70, 44), 1.18),
-        (590, 896, .82, (111, 75, 47), 1.28),
+        (340, 842, 1.27, SOIL, .85),
+        (392, 900, 1.25, SOIL, .92),
+        (447, 838, 1.20, SOIL, 1.00),
+        (494, 906, 1.16, (69, 42, 27), 1.08),
+        (548, 845, 1.10, (74, 45, 29), 1.18),
+        (602, 903, 1.03, (80, 49, 31), 1.28),
     ):
         pawprint(x, y, scale, color, angle)
 
@@ -238,14 +238,14 @@ def draw():
                  ((872, 361), (840, 372)), ((867, 393), (839, 398))):
         line(*p, *q, 13, STRIPE)
 
-    # Large whites and high-right pupils make the deliberate avoidance legible.
-    oval(647, 333, 57, 64, (255, 253, 240))
-    oval(777, 333, 57, 64, (255, 253, 240))
-    for x in (668, 798):
-        circle(x, 311, 23, INK)
-        circle(x + 6, 303, 7, (255, 255, 255))
-    arc(647, 291, 49, 37, 3.65, 5.65, 7, INK)
-    arc(777, 291, 49, 37, 3.77, 5.77, 7, INK)
+    # Bigger whites frame pupils pushed further up and away from the pot.
+    oval(645, 333, 63, 73, (255, 253, 240))
+    oval(779, 333, 63, 73, (255, 253, 240))
+    for x in (670, 804):
+        circle(x, 299, 18, INK)
+        circle(x + 5, 292, 6, (255, 255, 255))
+    arc(645, 278, 54, 37, 3.65, 5.65, 8, INK)
+    arc(779, 278, 54, 37, 3.77, 5.77, 8, INK)
 
     # Soft muzzle, tiny closed smile, and long whiskers.
     ellipse(715, 435, 84, 56, CREAM)
@@ -263,10 +263,10 @@ def draw():
     line(704, 213, 714, 185, 7, INK)
     leaf(730, 189, 37, 16, -.47)
 
-    # Floating, gently tilted gold halo; the wall remains visible inside.
-    ellipse_outline(713, 105, 113, 27, 15, (172, 117, 32), -.10)
-    ellipse_outline(713, 102, 113, 27, 9, (245, 190, 60), -.10)
-    arc(714, 99, 86, 18, 3.7, 5.0, 3, (255, 225, 124))
+    # A broad, bright gold ring stays legible when the picture is reduced.
+    ellipse_outline(713, 105, 113, 27, 23, (181, 120, 23), -.10)
+    ellipse_outline(713, 102, 113, 27, 17, (255, 207, 35), -.10)
+    ellipse_outline(713, 100, 113, 27, 5, (255, 235, 121), -.10)
 
 
 def chunk(kind, data):
